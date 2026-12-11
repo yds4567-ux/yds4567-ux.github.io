@@ -146,11 +146,6 @@ img{display:block;max-width:100%}
 .thumb img{width:100%;height:auto;display:block}
 .thumb-cap{position:absolute;right:12px;bottom:12px;padding:6px 13px;border-radius:999px;background:rgba(22,41,92,.88);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .2s}
 .thumb:hover .thumb-cap{background:var(--acc)}
-.arch-card{max-width:1020px;margin:0 auto}
-.arch-sub{margin:-32px 0 28px;text-align:center;font-size:15px;font-weight:600;color:var(--sub)}
-.arch-card .thumb{margin:0;padding:12px;border-radius:20px;box-shadow:0 20px 50px rgba(22,41,92,.08)}
-.arch-card .thumb img{border-radius:12px}
-@media (max-width:760px){.arch-sub{margin:-22px 0 22px;font-size:14px}.arch-card .thumb{padding:6px;border-radius:14px}}
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.88);backdrop-filter:blur(6px)}
 .lb.on{display:flex}
 .lb-in{position:relative;max-width:min(1380px,95vw);max-height:92vh;background:#fff;border-radius:16px;padding:12px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -213,7 +208,7 @@ img{display:block;max-width:100%}
     <a class="logo" href="#top">DONGHYUN<b>'s</b> Portfolio</a>
     <button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="메뉴">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#vision">Vision</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#vision">Vision</a>
     </nav>
   </div>
 </header>
@@ -302,6 +297,7 @@ img{display:block;max-width:100%}
         <button type="button" role="tab" aria-selected="true" aria-controls="p1" id="t1">환승인생</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">짠내맵</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">러닝 기록</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">아키텍처</button>
       </div>
       <button type="button" id="next" aria-label="다음 프로젝트">›</button>
     </div>
@@ -387,23 +383,20 @@ img{display:block;max-width:100%}
         <a class="p" href="https://github.com/yds4567-ux/running" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
-  </div>
-</section>
 
-<section class="sec" id="architecture">
-  <div class="wrap">
-    <div class="st"><h2>ARCHITECTURE</h2><i></i></div>
-    <p class="arch-sub">환승인생 · 웹 인생 시뮬레이터 전체 시스템 구성 및 데이터 흐름</p>
-    <div class="arch-card">
-      <button type="button" class="thumb" data-zoom="nextlife-arch.png" data-zoom-alt="환승인생 시스템 아키텍처 다이어그램" aria-label="환승인생 시스템 아키텍처 크게 보기">
-        <img src="nextlife-arch.png" alt="환승인생 시스템 아키텍처 — React 19, Nginx, Spring Boot 4, Oracle XE, Spring AI, GitHub Actions" width="1600" height="960" loading="lazy">
+    <article class="pj" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+      <p class="m"><span>2차 프로젝트 · 환승인생</span> · <span>System Architecture</span></p>
+      <h3>시스템 아키텍처</h3>
+      <p class="s">환승인생 웹 인생 시뮬레이터 전체 시스템 구성 및 데이터 흐름</p>
+      <button type="button" class="thumb" data-zoom="nextlife-arch.png" data-zoom-alt="환승인생 시스템 아키텍처 다이어그램" aria-label="환승인생 시스템 아키텍처 크게 보기" style="margin-bottom:0;padding:8px">
+        <img src="nextlife-arch.png" alt="환승인생 시스템 아키텍처 — React 19, Nginx, Spring Boot 4, Oracle XE, Spring AI, GitHub Actions" width="1600" height="960" loading="lazy" style="border-radius:10px">
         <span class="thumb-cap">크게 보기 ⤢</span>
       </button>
-    </div>
+    </article>
   </div>
 </section>
 
-<section class="sec soft" id="vision">
+<section class="sec" id="vision">
   <div class="wrap">
     <div class="st"><h2>VISION</h2><i></i></div>
     <div class="vis">
