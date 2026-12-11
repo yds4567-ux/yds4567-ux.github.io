@@ -141,14 +141,16 @@ img{display:block;max-width:100%}
 .nw{white-space:nowrap}
 .pj h3{margin:4px 0 2px;font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--navy)}
 .pj .s{margin:0 0 22px;font-size:16px;color:var(--acc);font-weight:600}
-.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
-.thumb{display:block;position:relative;margin:0;padding:0;width:100%;border-radius:14px;overflow:hidden;border:1px solid #d5dff5;background:#fff;box-shadow:0 10px 28px rgba(22,41,92,.09);text-decoration:none;cursor:pointer;font:inherit;text-align:left;aspect-ratio:16/9.6;transition:transform .2s,box-shadow .2s,border-color .2s}
+.thumb{display:block;position:relative;margin:0 0 22px;padding:0;width:100%;border-radius:14px;overflow:hidden;border:1px solid #d5dff5;background:#fff;box-shadow:0 10px 28px rgba(22,41,92,.09);text-decoration:none;cursor:pointer;font:inherit;text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}
 .thumb:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 16px 36px rgba(37,99,235,.16)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb.arch img{object-fit:contain;padding:6px;background:#fff}
-.thumb-cap{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(22,41,92,.88);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .2s}
+.thumb img{width:100%;height:auto;display:block}
+.thumb-cap{position:absolute;right:12px;bottom:12px;padding:6px 13px;border-radius:999px;background:rgba(22,41,92,.88);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .2s}
 .thumb:hover .thumb-cap{background:var(--acc)}
-@media (max-width:760px){.media-grid{grid-template-columns:minmax(0,1fr)}}
+.arch-card{max-width:1020px;margin:0 auto}
+.arch-sub{margin:-32px 0 28px;text-align:center;font-size:15px;font-weight:600;color:var(--sub)}
+.arch-card .thumb{margin:0;padding:12px;border-radius:20px;box-shadow:0 20px 50px rgba(22,41,92,.08)}
+.arch-card .thumb img{border-radius:12px}
+@media (max-width:760px){.arch-sub{margin:-22px 0 22px;font-size:14px}.arch-card .thumb{padding:6px;border-radius:14px}}
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.88);backdrop-filter:blur(6px)}
 .lb.on{display:flex}
 .lb-in{position:relative;max-width:min(1380px,95vw);max-height:92vh;background:#fff;border-radius:16px;padding:12px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -211,7 +213,7 @@ img{display:block;max-width:100%}
     <a class="logo" href="#top">DONGHYUN<b>'s</b> Portfolio</a>
     <button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="메뉴">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#vision">Vision</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#vision">Vision</a>
     </nav>
   </div>
 </header>
@@ -309,16 +311,10 @@ img{display:block;max-width:100%}
       <p class="m"><span>2026.11.16 – 12.09</span> · <span>3인 팀 (1명 중도 하차) · 팀장</span></p>
       <h3>환승인생</h3>
       <p class="s">아시아 48개국의 실제 통계로 일생을 1년씩 살아 보는 웹 인생 시뮬레이터</p>
-      <div class="media-grid">
-        <a class="thumb" href="https://www.nextlife.now/" target="_blank" rel="noopener" aria-label="환승인생 라이브 사이트 열기">
-          <img src="nextlife-thumb.jpg" alt="환승인생 메인 화면 — 아시아 48개국 실시간 3D 지구본과 시대 선택 화면" width="1006" height="528" loading="lazy">
-          <span class="thumb-cap">www.nextlife.now 바로가기 ↗</span>
-        </a>
-        <button type="button" class="thumb arch" data-zoom="nextlife-arch.png" data-zoom-alt="환승인생 시스템 아키텍처 다이어그램" aria-label="환승인생 시스템 아키텍처 크게 보기">
-          <img src="nextlife-arch.png" alt="환승인생 시스템 아키텍처 — React 19, Nginx, Spring Boot 4, Oracle XE, Spring AI, GitHub Actions" width="1600" height="960" loading="lazy">
-          <span class="thumb-cap">아키텍처 크게 보기 ⤢</span>
-        </button>
-      </div>
+      <a class="thumb" href="https://www.nextlife.now/" target="_blank" rel="noopener" aria-label="환승인생 라이브 사이트 열기">
+        <img src="nextlife-thumb.jpg" alt="환승인생 메인 화면 — 아시아 48개국 실시간 3D 지구본과 시대 선택 화면" width="1006" height="528" loading="lazy">
+        <span class="thumb-cap">www.nextlife.now 바로가기 ↗</span>
+      </a>
       <div class="box">
         <h4>MY ROLE</h4>
         <ul>
@@ -394,7 +390,20 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="sec" id="vision">
+<section class="sec" id="architecture">
+  <div class="wrap">
+    <div class="st"><h2>ARCHITECTURE</h2><i></i></div>
+    <p class="arch-sub">환승인생 · 웹 인생 시뮬레이터 전체 시스템 구성 및 데이터 흐름</p>
+    <div class="arch-card">
+      <button type="button" class="thumb" data-zoom="nextlife-arch.png" data-zoom-alt="환승인생 시스템 아키텍처 다이어그램" aria-label="환승인생 시스템 아키텍처 크게 보기">
+        <img src="nextlife-arch.png" alt="환승인생 시스템 아키텍처 — React 19, Nginx, Spring Boot 4, Oracle XE, Spring AI, GitHub Actions" width="1600" height="960" loading="lazy">
+        <span class="thumb-cap">크게 보기 ⤢</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="vision">
   <div class="wrap">
     <div class="st"><h2>VISION</h2><i></i></div>
     <div class="vis">
