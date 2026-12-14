@@ -9,6 +9,7 @@
 <meta property="og:description" content="기업명·지원직무만 적으면 회사별 입사지원서(.docx)가 한 번에. 이력서는 내 브라우저 안에서만 처리돼요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yds4567-ux.github.io/cv-maker/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316295c'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='800' font-size='34'%3EW%3C/text%3E%3C/svg%3E">
 <style>
 :root{--ink:#15181e;--sub:#5a6170;--mute:#8a909c;--line:#e3e6ec;--soft:#f5f7fb;--navy:#16295c;--acc:#2563eb;--acc-soft:#eaf1ff;--ok:#15803d;--ok-soft:#eaf8ef;--bad:#c62828;--bad-soft:#fdecec;--warn:#b45309;--warn-soft:#fff6e6}
 *{box-sizing:border-box}
@@ -152,10 +153,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<button type="button" class="del" aria-label="이 줄 지우기">×</button>';
     row.querySelector('.co').value = c;
     row.querySelector('.job').value = j;
-    row.querySelector('.del').onclick = () => { row.remove(); if (!rowsEl.children.length) addRow(); renumber(); save(); };
+    row.querySelector('.del').onclick = () => { row.remove(); if (!rowsEl.children.length) addRow(); renumber(); save(); preview(); stale(); };
     row.querySelector('.co').addEventListener('paste', onPaste);
     row.querySelectorAll('input').forEach((i) => {
-      i.addEventListener('input', () => { i.classList.remove('err'); save(); preview(); });
+      i.addEventListener('input', () => { i.classList.remove('err'); save(); preview(); stale(); });
       i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addRow('', '', true); } });
     });
     rowsEl.appendChild(row);
@@ -163,6 +164,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (focus) row.querySelector('.co').focus();
     return row;
   }
+  function stale() { const r = $('res'); if (r && r.classList.contains('on')) { r.classList.remove('on'); } }
   function renumber() { [...rowsEl.children].forEach((r, i) => (r.querySelector('.no').textContent = i + 1)); }
   function readRows() { return [...rowsEl.children].map((r) => ({ row: r, co: r.querySelector('.co').value.trim(), job: r.querySelector('.job').value.trim() })); }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(readRows().map(({ co, job }) => [co, job]))); } catch (e) {} }
@@ -180,7 +182,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       row.querySelector('.co').value = (p[0] || '').trim();
       row.querySelector('.job').value = (p[1] || '').trim();
     });
-    save(); preview();
+    save(); preview(); stale();
   }
   $('add').onclick = () => addRow('', '', true);
 
@@ -190,11 +192,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) loadCV(f); });
-  file.addEventListener('change', () => { if (file.files[0]) loadCV(file.files[0]); });
+  file.addEventListener('change', () => { if (file.files[0]) loadCV(file.files[0]); file.value = ''; });
 
   async function loadCV(f) {
     const chk = $('chk');
-    chk.innerHTML = '';
+    chk.innerHTML = ''; stale(); who = ''; phC = ''; phJ = '';
     cvBuf = null; cvXml = '';
     if (!/\.docx$/i.test(f.name)) { setChk([['bad', '.docx 파일만 넣을 수 있어요. (.doc·.hwp·.pdf는 안 돼요)']]); update(); return; }
     try {
@@ -236,7 +238,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function countPH(xml, ph) {
     if (!ph) return 0; let n = 0;
-    segments(xml).segs.forEach((seg) => { const j = seg.map((x) => x.text).join(''); let i = j.indexOf(ph); while (i >= 0) { n++; i = j.indexOf(ph, i + ph.length); } });
+    segments(xml).segs.forEach((seg) => { if (seg.map((x) => x.text).join('').trim() === ph) n++; });
     return n;
   }
   function detect(xml, manual, cands) { if (manual) return countPH(xml, manual) ? manual : ''; return cands.find((c) => countPH(xml, c) > 0) || ''; }
@@ -253,8 +255,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function replacePH(xml, ph, value) {
     const { segs } = segments(xml); const changed = new Map(); const fit = new Set(); let n = 0;
     for (const seg of segs) {
+      if (seg.map((x) => x.text).join('').trim() !== ph) continue;   // 칸 전체가 그 글자일 때만 바꿈
       let guard = 0;
-      while (guard++ < 10) {
+      while (guard++ < 1) {
         const texts = seg.map((x) => (changed.has(x) ? changed.get(x) : x.text));
         const joined = texts.join(''); const at = joined.indexOf(ph);
         if (at < 0) break;
