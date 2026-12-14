@@ -63,7 +63,13 @@ summary{cursor:pointer;color:var(--sub)}
 .res li .st.w{background:var(--warn-soft);color:var(--warn)}
 .res a.dl{flex:none;font-size:13px;font-weight:700;color:var(--acc);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid #c9d7fb}
 .res a.dl:hover{background:var(--acc-soft)}
-.zip{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rhead h2{margin:0}
+.bulk{display:flex;gap:8px;flex-wrap:wrap}
+.all{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.all:hover{background:#1d4fd0}
+.zipb{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;border:1px solid #c9d7fb;color:var(--acc);font-size:14px;font-weight:700;text-decoration:none}
+.zipb:hover{background:var(--acc-soft)}
 .note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--sub)}
 .foot{margin-top:18px;font-size:12px;color:var(--mute);text-align:center}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -106,9 +112,10 @@ summary{cursor:pointer;color:var(--sub)}
   <div class="msg" id="msg" role="alert"></div>
 
   <section class="card res" id="res" style="margin-top:16px">
-    <h2>완성된 파일</h2>
+    <div class="rhead"><h2 id="rtitle">완성된 파일</h2>
+      <div class="bulk"><button type="button" class="all" id="all">⬇ 전부 받기</button><a class="zipb" id="zip" href="#" download>zip 하나로 받기</a></div>
+    </div>
     <ul id="list"></ul>
-    <a class="zip" id="zip" href="#" download>⬇ 전부 받기 (zip)</a>
     <div class="note">PDF가 필요하면 받은 .docx를 Word에서 열고 <b>파일 → 다른 이름으로 저장 → PDF</b>로 저장하세요. 글꼴과 쪽 나눔이 Word에서 보이는 그대로 나와요.</div>
   </section>
 
@@ -359,12 +366,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const zu = URL.createObjectURL(zb); urls.push(zu);
       const z = $('zip'); z.href = zu; z.download = `입사지원서_${rows.length}곳.zip`;
       z.style.display = rows.length > 1 ? 'inline-flex' : 'none';
+      $('all').textContent = rows.length > 1 ? `⬇ 전부 받기 (${rows.length}개)` : '⬇ 받기';
+      $('rtitle').textContent = `완성된 파일 ${rows.length}개`;
       $('res').classList.add('on');
       $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       showMsg('만드는 중에 문제가 생겼어요: ' + err.message);
     }
     update();
+  };
+
+  // 받기 링크를 차례로 눌러 파일을 하나씩 저장 (브라우저가 "여러 파일 다운로드 허용"을 한 번 물어볼 수 있음)
+  $('all').onclick = async () => {
+    const links = [...document.querySelectorAll('#list a.dl')];
+    for (const a of links) { a.click(); await new Promise((r) => setTimeout(r, 450)); }
   };
 
   // ---------- 시작 ----------
